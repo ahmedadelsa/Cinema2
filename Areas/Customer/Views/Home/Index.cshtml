@@ -1,0 +1,22 @@
+﻿@model List<Movie>
+
+<div class="container">
+    <div class="row">
+        <h1 class="text-center text-primary my-4">  Welcome in Falcon Cinema </h1>
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 my-3">
+                <div class="card" style="width: 18rem;">
+                    <img src="~/MovieImages/@item.MainImg" class="card-img-top" alt="..." style="height:350px">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Title</h5>
+                        <p class="card-text">@item.Description</p>
+                        <p class="card-text">@item.Price.ToString("c")</p>
+                        <a href="#" class="btn btn-falcon-primary">Book</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+

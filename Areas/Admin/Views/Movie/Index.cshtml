@@ -1,0 +1,90 @@
+﻿@* @using Cinema.ViewModels
+@model  MovieVM *@
+<div class="container">
+    <div class="row mb-3 align-items-center my-3">
+        <div class="col-md-6">
+            <h2 class="display-6 text-primary">All Movies</h2>
+        </div>
+        <div class="col-md-6 text-md-end text-start mt-2 mt-md-0">
+            <a href="/Admin/Movie/Create" class="btn btn-falcon-success">Create</a>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">ShowTime</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Cinema</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tbody>
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Title</td>
+                        <td>@item.Description</td>
+                        <td>@item.Price.ToString("c")</td>
+                        <td>@item.ShowTime</td>
+                        <td><img src="~/MovieImages/@item.MainImg" class="img-thumbnail" style="height:70px; width:50px;" alt="..."></td>
+                        <td>@item.Cinema.Name</td>
+                        <td>@item.Category.Name</td>
+                        @if (!item.Status)
+                        {
+                            <td><span class="badge text-danger">InActive</span></td>
+                        }
+                        else
+                        {
+                            <td><span class="badge text-success">Active</span></td>
+                        }
+                        <td>
+                            <a href="/Admin/Movie/Edit/@item.Id" class="btn btn-falcon-primary m-1">Edit</a>
+                            <a href="/Admin/Movie/Delete/@item.Id" class="btn btn-falcon-danger btn-delete m-1">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            }
+        </table>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const deleteButtons = document.querySelectorAll(".btn-delete");
+
+        deleteButtons.forEach(button => {
+            button.addEventListener("click", function (e) {
+                e.preventDefault(); // stop normal navigation
+
+                const url = this.getAttribute("href");
+
+                Swal.fire({
+                    title: "Are you sure?",
+                    text: "This action cannot be undone!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#d33",
+                    cancelButtonColor: "#3085d6",
+                    confirmButtonText: "Yes, delete it!"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                          title: "Deleted!",
+                          text: "Your file has been deleted.",
+                          icon: "success"
+                        });
+
+                        // Redirect to delete URL
+                        window.location.href = url;
+                    }
+                });
+            });
+        });
+    });
+</script>

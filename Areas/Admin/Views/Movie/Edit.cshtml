@@ -1,0 +1,87 @@
+﻿@model Cinema.ViewModels.MovieVM
+
+<div class="container">
+    <div class="row mb-3 align-items-center my-3">
+        <div class="col-md-6">
+            <h2 class="display-6 text-primary">Edit Movie</h2>
+        </div>
+    </div>
+
+    <div class="row my-3">
+        <div class="col-12">
+            <form method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input class="form-control" name="Title" value="@Model.Movie.Title" required>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <div class="form-floating">
+                        <textarea class="form-control" placeholder="Leave a description here" name="Description" style="height: 100px" required>@Model.Movie.Description</textarea>
+                        <label for="description">You Description Here...</label>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="Price" class="form-label">Price</label>
+                    <input type="number" class="form-control" name="Price" required value="@Model.Movie.Price">
+                </div>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Show Time</label>
+                    <input type="datetime-local" class="form-control" name="Title" required value="@Model.Movie.ShowTime">
+                </div>
+                <div class="mb-3">
+                    <label for="MainImg" class="form-label">Main Image</label>
+                    <input type="file" class="form-control" name="MainImg" required>
+                </div>
+                <div class="mb-3">
+                    <img id="preview" src="~/MovieImages/@Model.Movie.MainImg" alt="Current Image" style="max-width: 200px; border:1px solid #ccc;padding:5px; border-radius: 10px;   " />
+                </div>
+                <div class="mb-3">
+                    <label for="SubImages" class="form-label">Sub Images</label>
+                    <input type="file" class="form-control" name="SubImages" multiple required>
+                </div>
+                <div class="mb-3">
+                    @if (Model.Movie.MovieSubImgs != null && Model.Movie.MovieSubImgs.Any())
+                    {
+                        foreach (var item in Model.Movie.MovieSubImgs)
+                        {
+                            <img src="~/MovieImages/SubImages/@item.Img" alt="Sub Image"
+                                 style="max-width: 140px; border:1px solid #ccc; padding:5px; border-radius:10px;" />
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted">No sub images available.</p>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="Cinema" class="form-label">Cinema</label>
+                    <select class="form-select" aria-label="Default select example" name="CinemaId">
+                        @foreach (var item in Model.CinemaNames)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="Category" class="form-label">Category</label>
+                    <select class="form-select" aria-label="Default select example" name="CategoryId">
+                        @foreach (var item in Model.Categories)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        } 
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="status" class="form-label">Status</label>
+                    <select name="Status" class="form-select form-" required>
+                        <option value="true" selected>Active</option>
+                        <option value="false">InActive</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-falcon-success">Edit</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+﻿@model List<Movie>
+@{
+    ViewData["Title"] = "Home Page";
+    const decimal discount = 50;
+}
+<div class="container">
+    <div class="row">
+        <h1 class="text-center text-primary my-4">  Welcome in Falcon Cinema </h1>
+        <section class="py-5">
+            <div class="container px-4 px-lg-5 mt-5">
+                <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-md-4 my-2">
+                            <div class="card h-100" style="height: 300px; width: 250px;">
+                                <!-- Category badge-->
+                                <div class="badge bg-success text-dark position-absolute" style="top: 0.5rem; right: 0.5rem">@item.Category.Name</div>
+                                <!-- Product image-->
+                                <img class="card-img-top" src="~/MovieImages/@item.MainImg" alt="..." style="height: 300px; width: 250px;" />
+                                <!-- Product details-->
+                                <div class="card-body p-4">
+                                    <div class="text-center">
+                                        <!-- Product name-->
+                                        <h5 class="fw-bolder">@item.Title</h5>
+                                        <!-- Product price-->
+                                        <span class="text-muted text-decoration-line-through">@item.Price.ToString("c")</span>
+                                        @((item.Price - item.Price * (item.Price / 100)).ToString("c"))
+                                    </div>
+                                </div>
+                                <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                    <div class="text-center"><a class="btn btn-falcon-primary mt-auto" href="#">Book</a></div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+</div>
